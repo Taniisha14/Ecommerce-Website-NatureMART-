@@ -1,0 +1,164 @@
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Naturemart website-shop</title>
+<link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css"/>
+<link rel="stylesheet" type="text/css" href="{{url_for('static',filename='our_website.css')}}">
+<script src="{{url_for('static',filename='website.js')}}"></script>
+</head>
+
+<body>
+<section id="header">
+<a href="#"><img src="{{url_for('static',filename='logo1.jpg')}}" width="200" height="100" class="logo" alt=""></a>
+
+<div>
+<ul id="navbar">
+<li><a href="{{url_for('ourwebsite')}}">HOME</a></li>
+<li><a href="{{url_for('shop')}}">Shop</a></li>
+<li><a href="{{url_for('oblog')}}">Blog</a></li>
+<li><a href="{{url_for('oaboutus')}}">About Us</a></li>
+<li><a href="{{url_for('ocontactwe')}}">Contact Us</a></li>
+<li><a href="{{url_for('ocart')}}"><i class="far fa-shopping-bag"></i></a></li>
+</ul>
+</div>
+</section>
+
+<!-- SEARCH BAR SECTION -->
+<section id="search-section" class="section-p1">
+<input type="text" id="search-input" placeholder="Search products..." />
+</section>
+
+<section id="sidebar-section">
+<div class="sidebar">
+<h3>Categories</h3>
+<form method="get" action="{{url_for('shop')}}">
+<ul>
+<li><input type="checkbox" class="filter" name="category" value="Beverages & Spreads">Beverages & Spreads</li><br>
+<li><input type="checkbox" class="filter" name="category" value="Vegetables & Greens"> Vegetables & Greens</li><br>
+<li><input type="checkbox" class="filter" name="category" value="Fruits"> Fruits</li><br>
+<li><input type="checkbox" class="filter" name="category" value="Spices and Condiments"> Spices and Condiments</li><br>
+<li><input type="checkbox" class="filter" name="category" value="Dairy & Butter"> Dairy & Butter</li><br>
+<li><input type="checkbox" class="filter" name="category" value="Pulses & Grains">Pulses & Grains</li><br>
+<li><input type="checkbox" class="filter" name="category" value="Snacks & Staples">Snacks & Staples</li><br>
+</ul>
+<button id="applyFilter" type="button">Apply Filter</button>
+</form>
+</div>
+</section>
+
+<section id="product1" class="section-p1">
+
+<div class="pro-container">
+{% for product in products %}
+<div class="pro" data-category="{{product.category}}">
+<form method="POST" action="{{url_for('ocart')}}">
+<img src="{{product.image}}" alt="{{product.title}}">
+
+<div class="des">
+<h5>{{product.title}}</h5>
+<div class="star">
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+</div>
+<h4>Rs.{{product.price}}</h4>
+</div>
+<input type="hidden" name="product_id" value="{{product.id}}">
+<input type="hidden" name="product_title" value="{{product.title}}">
+<input type="hidden" name="product_price" value="{{product.price}}">
+<input type="hidden" name="product_image" value="{{product.image.split('static/')[-1]}}">
+
+<button type="button" class="view-details-btn" data-title="{{product.title}}" data-price="{{product.price}}" data-image="{{product.image}}" data-description = "{{product.description}}">View Details</button>
+<button type="submit" class="cart-btn" style="background: none; border: none;">
+<i class="fal fa-shopping-cart cart"></i>
+</button>
+</form>
+</div>
+{% endfor %}
+
+</div>
+
+<div id="productModal" class="modal" style="display:none;">
+<div class="modal-content">
+<span class="close" onclick="closeModal()">&times;</span>
+<h2 id="modalTitle"></h2>
+<img id="modalImage" src="" style="max-width: 100%; height: auto;"> 
+<p id="modalPrice"></p>
+<p id="modalDescription"></p>
+<button  class="add-to-cart-btn">
+<i class="fal fa-shopping-cart"></i> Add to Cart</button>
+</div>
+</div>
+</section>
+
+<section id="newsletters" class="section-p1  section-m1">
+<div class="newstext">
+<h4>Sign Up For NewsLetter</h4>
+<p>Get E-mail updates about our latest shop and <span>special offers.</span></p>
+</div>
+
+<div class="form">
+<input type="email" placeholder="Your e-mail address" id="emailInput">
+<button onclick="Sign()" class="signup-btn">Sign Up</button>
+</div>
+
+<div id="signupForm" style="display: none; margin-top: 20px;">
+<form action="{{ url_for('submit_signup') }}" method="POST">
+<input type="text" name="name" placeholder="Name" required><br><br>
+<input type="number" name="age" placeholder="Age" id="ageInput" min="1" required><br><br>
+<select name="gender" required>
+<option value="">Select Gender</option>
+<option value="male">Male</option>
+<option value="female">Female</option>
+<option value="other">Other</option>
+</select><br><br>
+<input type="tel" name="phone" placeholder="Phone Number" pattern="\d{10}" maxlength="10" required><br><br>
+<input type="hidden" name="email" id="hiddenEmail">
+<button type="submit">Submit</button>
+</form>
+</div>
+
+</div>
+</section>
+
+<footer class="section-p1">
+<div class="col">
+<img class="logo" src="{{url_for('static',filename='logo1.jpg')}}" height="100" width="100" alt=""> 
+<h4>Contact</h4>
+<p><strong>Address:</strong>Dehradun,Uttarakhand</p>
+<p><strong>Phone:</strong>+91 7037608044,+91 7617627073, +91 8755494108</p>
+<p><strong>Hours:</strong>10:00 - 18:00, Mon - Sat</p>
+</div>
+
+<div class="col">
+<h4>About</h4>
+<a href="#">About Us</a>
+<a href="#">Delivery Information</a>
+<a href="#">Privacy Policy</a>
+<a href="#">Terms and Conditions</a>
+<a href="#">Contact Us</a>
+</div>
+
+<div class="col">
+<h4>My Account</h4>
+<a href="#">Sign In</a>
+<a href="#">View Cart</a>
+<a href="#">My Wishlist</a>
+<a href="#">Track my order</a>
+<a href="#">Help</a>
+</div>
+
+<div class="col install">
+<h4>Secured Payment Gateways</h4>
+<img src="{{url_for('static',filename='pay1.jpg')}}" alt="" height="50" width="50">
+<img src="{{url_for('static',filename='pay2.jpg')}}" alt="" height="50" width="60">
+</div>
+
+<div class="copyright">
+<p>@ 2025, Ecommerce Website - HTML CSS NatureMart</p>
+</div>
+</footer>
+</body>
+</html>

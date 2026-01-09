@@ -1,0 +1,176 @@
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Naturemart website</title>
+
+<link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css"/>
+<link rel="stylesheet" type="text/css" href="{{url_for('static',filename='our_website.css')}}">
+<script>const shopUrl="{{url_for('shop')}}";</script>
+<script src="{{url_for('static',filename='website.js')}}"></script>
+</head>
+
+<body>
+
+<section id="header">
+<a href="#"><img src="{{url_for('static',filename='logo1.jpg')}}" width="200" height="100" class="logo" alt=""></a>
+
+<div>
+<ul id="navbar">
+<li><a href="{{url_for('ourwebsite')}}">HOME</a></li>
+<li><a href="{{url_for('shop')}}">Shop</a></li>
+<li><a href="{{url_for('oblog')}}">Blog</a></li>
+<li><a href="{{url_for('oaboutus')}}">About Us</a></li>
+<li><a href="{{url_for('ocontactwe')}}">Contact Us</a></li>
+<li><a href="{{url_for('ocart')}}"><i class="far fa-shopping-bag"></i></a></li>
+</ul>
+</div>
+</section>
+
+<section id="hi">
+<h4>Trade-in-offer</h4>
+<h2>Super Value Deals</h2>
+<h1>On All Products</h1>
+<p>Save more with coupons & up to 80% off!</p>
+<button class="normal" onclick="shop()">Shop Now
+</section>
+
+<section id="feature" class="section-p1">
+<div class="fe-box">
+<img src="{{url_for('static',filename='f1.jpg')}}" width="200" height="200" alt="">
+<h6>Free Shipping</h6>
+</div>
+
+<div class="fe-box">
+<img src="{{url_for('static',filename='f2.jpg')}}" width="200" height="200" alt="">
+<h6>Online Order</h6>
+</div>
+
+<div class="fe-box">
+<img src="{{url_for('static',filename='f3.jpg')}}" width="200" height="200" alt="">
+<h6>Save Money</h6>
+</div>
+
+</section>
+
+<!-- SEARCH BAR SECTION -->
+<section id="search-section" class="section-p1">
+<input type="text" id="search-input" placeholder="Search products..." />
+</section>
+
+<section id="product1" class="section-p1">
+<h2>What's New?</h2>
+<p>Explore Our Latest Additions</p>
+<div class="pro-container">
+
+{% for product in products %}
+<div class="pro">
+<img src="{{ url_for('static',filename=product.image)}}" alt="{{product.name}}">
+<div class="des" data-category="{{product.category}}">
+<span>NatureMart</span>
+<h5>{{product.name}}</h5>
+<div class="star">
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+</div>
+<h4>Rs.{{product.price}}</h4>
+</div>
+<a href="#"><i class="fal fa-shopping-cart cart"></i></a>
+</div>
+{% endfor %}
+
+</div>
+</section>
+
+<section id="banner" class="section-m1">
+<h4>Rare Find, Unmatched Quality!</h4>
+<h2>Up to <span>60% off</span> - All Fruits and Vegetables</h2>
+<button class="normal" onclick="shop()">Explore More</button>
+</section>
+
+<section id="sm-banner" class="section-p1">
+<div class="banner-box">
+<h4>Crazy Deals</h4>
+<h2>buy 1kg get 1kg Free</h2>
+<span>The best quality Products!!</span>
+<button class="white" onclick="shop()">Learn More</button>
+</div>
+
+<div class="banner-box banner-box2">
+<h4>summer</h4>
+<h2>Upcoming Exotic fruits season</h2>
+<span>Most Delicious Fruits </span>
+<button class="white" onclick="shop()">Collection</button>
+</div>
+
+</section>
+
+<section id="newsletters" class="section-p1  section-m1">
+<div class="newstext">
+<h4>Sign Up For NewsLetter</h4>
+<p>Get E-mail updates about our latest shop and <span>special offers.</span></p>
+</div>
+<div class="form">
+<input type="email" placeholder="Your e-mail address" id="emailInput">
+<button onclick="Sign()" class="normal">Sign Up</button>
+</div>
+
+<div id="signupForm" style="display: none; margin-top: 20px;">
+<form action="{{ url_for('submit_signup') }}" method="POST">
+<input type="text" name="name" placeholder="Name" required><br><br>
+<input type="number" name="age" placeholder="Age" id="ageInput" min="1" required><br><br>
+<select name="gender" required>
+<option value="">Select Gender</option>
+<option value="male">Male</option>
+<option value="female">Female</option>
+<option value="other">Other</option>
+</select><br><br>
+<input type="tel" name="phone" placeholder="Phone Number" pattern="\d{10}" maxlength="10" required><br><br>
+<input type="hidden" name="email" id="hiddenEmail">
+<button type="submit">Submit</button>
+</form>
+</div>
+</section>
+
+<footer class="section-p1">
+<div class="col">
+<img class="logo" src="{{url_for('static',filename='logo1.jpg')}}" height="100" width="100" alt=""> 
+<h4>Contact Us</h4>
+<p><strong>Address:</strong>Dehradun,Uttarakhand</p>
+<p><strong>Phone:</strong>+91 7037608044,+91 7617627073, +91 8755494108</p>
+<p><strong>Hours:</strong>10:00 - 18:00, Mon - Sat</p>
+</div>
+
+<div class="col">
+<h4>About</h4>
+<a href={{url_for('oaboutus')}}">About Us</a>
+<a href="#">Delivery Information</a>
+<a href="#">Privacy Policy</a>
+<a href="#">Terms and Conditions</a>
+<a href="{{url_for('ocontactwe')}}">>Contact Us</a>
+</div>
+
+<div class="col">
+<h4>My Account</h4>
+<a href="#">Sign In</a>
+<a href="#">View Cart</a>
+<a href="#">My Wishlist</a>
+<a href="#">Track my order</a>
+<a href="#">Help</a>
+</div>
+
+<div class="col install">
+<h4>Secured Payment Gateways</h4>
+<img src="{{url_for('static',filename='pay1.jpg')}}" alt="" height="50" width="50">
+<img src="{{url_for('static',filename='pay2.jpg')}}" alt="" height="50" width="60">
+<img src="{{url_for('static',filename='pay3.jpg')}}" alt="" height="50" width="60">
+</div>
+
+<div class="copyright">
+<p>@ 2025, Ecommerce Website - HTML CSS NatureMart</p>
+</div>
+</footer>
+</body>
+</html>

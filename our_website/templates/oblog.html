@@ -1,0 +1,127 @@
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NatureMart Blog</title>
+<link rel="stylesheet" href="{{url_for('static',filename='our_website.css')}}">
+<link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css"/>
+<script>const shopUrl="{{url_for('shop')}}";</script>
+<script src="{{url_for('static',filename='website.js')}}"></script>
+</head>
+
+<body>
+<section id="header">
+<a href="#"><img src="{{url_for('static',filename='logo1.jpg')}}" width="200" height="100" class="logo" alt=""></a>
+<div>
+<ul id="navbar">
+<li><a href="{{url_for('ourwebsite')}}">HOME</a></li>
+<li><a href="{{url_for('shop')}}">Shop</a></li>
+<li><a href="{{url_for('oblog')}}">Blog</a></li>
+<li><a href="{{url_for('oaboutus')}}">About Us</a></li>
+<li><a href="{{url_for('ocontactwe')}}">Contact Us</a></li>
+<li><a href="{{url_for('ocart')}}"><i class="far fa-shopping-bag"></i></a></li>
+</ul>
+</div>
+</section>
+
+<section class="blog-header">
+<h1>NatureMart Blog</h1>
+<p>Discover the latest tips, recipes, and insights into healthy living!</p>
+</section>
+
+<section class="blog-posts">
+<div class="post">
+<img src="{{url_for('static',filename='blog1.jpg')}}" alt="Healthy Eating" />
+<div class="post-content">
+<h2>5 Superfoods You Should Include in Your Diet</h2>
+<p>Superfoods are nutrient-rich foods that can have a powerful impact on your health. Learn about 5 must-have superfoods to boost your wellness today!</p>
+<a href="#">Read More</a>
+</div>
+</div>
+
+<div class="post">
+<img src="{{url_for('static',filename='blog2.jpg')}}" alt="Farm to Table" />
+<div class="post-content">
+<h2>Farm to Table: Why Freshness Matters</h2>
+<p>See how NatureMart supports local farmers and ensures that your produce is as fresh as it gets—straight from the farm to your table.</p>
+<a href="#">Read More</a>
+</div>
+</div>
+
+<div class="post">
+<img src="{{url_for('static',filename='blog3.webp')}}" alt="Organic Benefits" />
+<div class="post-content">
+<h2>The Benefits of Going Organic</h2>
+<p>Going organic is more than just a trend. Learn about the health benefits and environmental impact of choosing organic foods for you and your family.</p>
+<a href="#">Read More</a>
+</div>
+</div>
+
+<section id="newsletters" class="section-p1  section-m1">
+<div class="newstext">
+<h4>Sign Up For NewsLetter</h4>
+<p>Get E-mail updates about our latest shop and <span>special offers.</span></p>
+</div>
+
+<div class="form">
+<input type="email" placeholder="Your e-mail address" id="emailInput">
+<button onclick="Sign()" class="signup-btn">Sign Up</button>
+</div>
+
+<div id="signupForm" style="display: none; margin-top: 20px;">
+<form action="{{ url_for('submit_signup') }}" method="POST">
+<input type="text" name="name" placeholder="Name" required><br><br>
+<input type="number" name="age" placeholder="Age" id="ageInput" min="1" required><br><br>
+<select name="gender" required>
+<option value="">Select Gender</option>
+<option value="male">Male</option>
+<option value="female">Female</option>
+<option value="other">Other</option>
+</select><br><br>
+<input type="tel" name="phone" placeholder="Phone Number" pattern="\d{10}" maxlength="10" required><br><br>
+<input type="hidden" name="email" id="hiddenEmail">
+<button type="submit">Submit</button>
+</form>
+</div>
+
+</div>
+</section>
+
+<footer class="section-p1">
+<div class="col">
+<img class="logo" src="{{url_for('static',filename='logo1.jpg')}}" height="100" width="100" alt=""> 
+<h4>Contact</h4>
+<p><strong>Address:</strong>Dehradun,Uttarakhand</p>
+<p><strong>Phone:</strong>+91 7037608044,+91 7617627073, +91 8755494108</p>
+<p><strong>Hours:</strong>10:00 - 18:00, Mon - Sat</p>
+</div>
+
+<div class="col">
+<h4>About</h4>
+<a href="#">About Us</a>
+<a href="#">Delivery Information</a>
+<a href="#">Privacy Policy</a>
+<a href="#">Terms and Conditions</a>
+<a href="#">Contact Us</a>
+</div>
+
+<div class="col">
+<h4>My Account</h4>
+<a href="#">Sign In</a>
+<a href="#">View Cart</a>
+<a href="#">My Wishlist</a>
+<a href="#">Track my order</a>
+<a href="#">Help</a>
+</div>
+
+<div class="col install">
+<h4>Secured Payment Gateways</h4>
+<img src="{{url_for('static',filename='pay1.jpg')}}" alt="" height="50" width="50">
+<img src="{{url_for('static',filename='pay2.jpg')}}" alt="" height="50" width="60">
+</div>
+
+<div class="copyright">
+<p>@ 2025, Ecommerce Website - HTML CSS NatureMart</p>
+</div>
+</footer>
+</body>
+</html>

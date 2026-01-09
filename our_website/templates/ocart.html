@@ -1,0 +1,141 @@
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='our_website.css') }}">
+  <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css">
+  <script>const shopUrl = "{{ url_for('shop') }}";</script>
+  <script src="{{ url_for('static', filename='website.js') }}"></script>
+</head>
+<body>
+
+<!-- Flash Messages -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div style="margin: 20px; text-align:center;">
+      {% for category, message in messages %}
+        <div style="color: {% if category == 'success' %}green{% else %}red{% endif %}; font-weight: bold;">
+          {{ message }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<!-- Header -->
+<section id="header">
+  <a href="#"><img src="{{ url_for('static', filename='logo1.jpg') }}" width="200" height="100" class="logo" alt=""></a>
+  <div>
+    <ul id="navbar">
+      <li><a href="{{ url_for('ourwebsite') }}">HOME</a></li>
+      <li><a href="{{ url_for('shop') }}">Shop</a></li>
+      <li><a href="{{ url_for('oblog') }}">Blog</a></li>
+      <li><a href="{{ url_for('oaboutus') }}">About Us</a></li>
+      <li><a href="{{ url_for('ocontactwe') }}">Contact Us</a></li>
+      <li style="position: relative;">
+        <a href="{{ url_for('ocart') }}">
+          <i class="far fa-shopping-bag"></i>
+          <span id="cart-count" class="cart-count-badge">0</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- Page Header -->
+<section id="page-header">
+  <h4>#Cart</h4>
+  <h2>Super Value Deals</h2>
+  <h1>On All Products</h1>
+  <p>Save more with coupons & up to 80% off!</p>
+</section>
+
+<!-- Cart Section -->
+<section id="cart" class="section-p1">
+  <table width="100%">
+    <thead>
+      <tr>
+        <th>Remove</th>
+        <th>Image</th>
+        <th>Product Name</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Subtotal</th>
+      </tr>
+    </thead>
+    <tbody id="cart-items">
+      {% if cart %}
+        {% for product in cart %}
+        <tr data-price="{{ product.price }}">
+          <td><a href="{{ url_for('remove_from_cart', product_id=product.id) }}"><i class="far fa-times-circle"></i></a></td>
+          <td><img src="{{ url_for('static', filename=product.image) }}" width="50" height="50" alt="{{ product.title }}"></td>
+          <td>{{ product.title }}</td>
+          <td class="price">Rs.{{ '%.2f' % product.price }}</td>
+          <td><input type="number" class="quantity" value="{{ product.quantity }}" min="1" max="5"></td>
+          <td class="subtotal">Rs.{{ '%.2f' % (product.price * product.quantity) }}</td>
+        </tr>
+        {% endfor %}
+      {% else %}
+        <tr>
+          <td colspan="6" style="text-align:center;">Your cart is empty.</td>
+        </tr>
+      {% endif %}
+    </tbody>
+    <tfoot>
+      <tr>
+        <td colspan="5" style="text-align: right;"><strong>Total:</strong></td>
+        <td><strong id="cart-total">Rs. {{ '%.2f' % total }}</strong></td>
+      </tr>
+    </tfoot>
+  </table>
+
+{% if total > 0 %}
+  <div style="text-align: center; margin-top: 40px;">
+    <form action="{{ url_for('checkout') }}" method="get">
+      <button type="submit" style="padding: 10px 20px; font-size: 18px;">Proceed to Payment</button>
+    </form>
+  </div>
+{% endif %}  
+</section>
+
+<!-- Footer -->
+<footer class="section-p1">
+  <div class="col">
+    <img class="logo" src="{{ url_for('static', filename='logo1.jpg') }}" height="100" width="100" alt="">
+    <h4>Contact</h4>
+    <p><strong>Address:</strong> Dehradun, Uttarakhand</p>
+    <p><strong>Phone:</strong> +91 7037608044, +91 7617627073, +91 8755494108</p>
+    <p><strong>Hours:</strong> 10:00 - 18:00, Mon - Sat</p>
+  </div>
+
+  <div class="col">
+    <h4>About</h4>
+    <a href="#">About Us</a>
+    <a href="#">Delivery Information</a>
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms and Conditions</a>
+    <a href="#">Contact Us</a>
+  </div>
+
+  <div class="col">
+    <h4>My Account</h4>
+    <a href="#">Sign In</a>
+    <a href="#">View Cart</a>
+    <a href="#">My Wishlist</a>
+    <a href="#">Track My Order</a>
+    <a href="#">Help</a>
+  </div>
+
+  <div class="col install">
+    <h4>Secured Payment Gateways</h4>
+    <img src="{{ url_for('static', filename='pay1.jpg') }}" alt="" height="50" width="50">
+    <img src="{{ url_for('static', filename='pay2.jpg') }}" alt="" height="50" width="60">
+  </div>
+
+  <div class="copyright">
+    <p>@ 2025, Ecommerce Website - HTML CSS NatureMart</p>
+  </div>
+</footer>
+
+</body>
+</html>
